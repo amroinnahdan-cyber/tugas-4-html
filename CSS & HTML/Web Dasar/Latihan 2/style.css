@@ -1,0 +1,58 @@
+h3 {
+    color: rgb(0, 0, 0);
+    text-align: center;
+}
+
+body {
+    background-image: url("https://i.pinimg.com/1200x/c6/22/b2/c622b29414fdf7ba78900db9dbced763.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+p {
+    font-size: 24px;
+    font-weight: bold;
+    color: rgb(0, 0, 0);
+    text-align: center;
+}
+
+div {
+    border: 2px solid black;
+    padding: 10px;
+    margin: 10px;
+    background-color: rgba(255, 255, 255, 0.7);
+}
+
+h1 {
+    text-align: center;
+}
+
+h2 {
+    text-align: center;
+}
+
+#Nahdanbold {
+    font-weight: bold;
+    font-size: 32px;
+    color: orange;
+    text-align: end;
+}
+
+#Nahdankurus {
+    font-weight: lighter;
+    font-size: 32px;
+    color: orange;
+    text-align: end;
+}
+
+.kucingnahdan {
+    color: black;
+    text-align: center;
+    font-size: 42px;
+}
+
+.Catnahdan {
+    color: black;
+    text-align: center;
+    font-size: 40px;
+}

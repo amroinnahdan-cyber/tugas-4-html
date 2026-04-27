@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="flex items-center justify-center min-h-screen bg-base-200 p-4">
+    <div class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-xl flex flex-col border border-gray-100">
+
+        <h1 class="text-3xl font-extrabold text-gray-800 mb-2 text-center">Buat Akun</h1>
+        <p class="text-center text-gray-500 mb-8 text-sm">Bergabunglah dengan komunitas simulasi kami</p>
+
+        <form class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+            <div class="form-control md:col-span-2">
+                <label class="label">
+                    <span class="label-text font-bold text-primary">Nama Lengkap</span>
+                </label>
+                <input type="text" placeholder="Contoh: Budi Santoso"
+                    class="input input-bordered border-primary/30 focus:input-primary focus:ring-2 focus:ring-primary/20 transition-all" />
+            </div>
+
+            <div class="form-control md:col-span-2">
+                <label class="label">
+                    <span class="label-text font-bold text-primary">Alamat Email</span>
+                </label>
+                <input type="email" placeholder="nama@email.com"
+                    class="input input-bordered border-primary/30 focus:input-primary focus:ring-2 focus:ring-primary/20 transition-all" />
+            </div>
+
+            <div class="form-control">
+                <label class="label">
+                    <span class="label-text font-bold text-primary">Password</span>
+                </label>
+                <input type="password" placeholder="••••••••"
+                    class="input input-bordered border-primary/30 focus:input-primary focus:ring-2 focus:ring-primary/20 transition-all" />
+            </div>
+
+            <div class="form-control">
+                <label class="label">
+                    <span class="label-text font-bold text-primary">Konfirmasi Password</span>
+                </label>
+                <input type="password" placeholder="••••••••"
+                    class="input input-bordered border-primary/30 focus:input-primary focus:ring-2 focus:ring-primary/20 transition-all" />
+            </div>
+
+            <div class="form-control md:col-span-2 mt-2">
+                <label class="label cursor-pointer justify-start gap-3">
+                    <input type="checkbox" class="checkbox checkbox-primary checkbox-sm" />
+                    <span class="label-text text-gray-600">Saya setuju dengan <a
+                            class="link link-primary font-medium">Syarat & Ketentuan</a></span>
+                </label>
+            </div>
+
+            <div class="form-control md:col-span-2 mt-4">
+                <button class="btn btn-primary shadow-lg hover:scale-[1.01] active:scale-[0.99] transition-transform">
+                    Daftar Sekarang
+                </button>
+            </div>
+        </form>
+
+        <p class="text-center text-sm text-gray-600 mt-8">
+            Sudah punya akun?
+            <a href="Login2.html" class="text-primary font-bold hover:underline">Masuk di sini</a>
+        </p>
+    </div>
+</body>
+
+</html>

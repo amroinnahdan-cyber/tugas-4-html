@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Page</title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="flex items-center justify-center h-screen">
+  <div class="flex items-center justify-center min-h-screen bg-base-200 p-4">
+    <div class="card lg:card-side bg-base-100 shadow-xl max-w-4xl w-full">
+      <figure class="hidden lg:flex bg-primary p-12 w-1/2">
+        <img src="https://i.pinimg.com/1200x/29/dd/db/29dddbb74db0c68adc5358271281e03a.jpg" alt="Login Illustration"
+          class="rounded-xl" />
+      </figure>
+
+      <div class="card-body lg:w-1/2">
+        <h2 class="card-title text-2xl font-bold mb-4">Selamat Datang Kembali</h2>
+
+        <div class="form-control">
+          <label class="label"><span class="label-text">Email</span></label>
+          <input type="email" placeholder="Someone@gmail.com" class="input input-bordered focus:input-primary"
+            required />
+        </div>
+
+        <div class="form-control mt-2">
+          <label class="label"><span class="label-text">Password</span></label>
+          <input type="password" placeholder="••••••••" class="input input-bordered focus:input-primary" required />
+          <label class="label justify-end">
+            <a href="#" class="label-text-alt link link-hover text-primary">Lupa password?</a>
+          </label>
+        </div>
+
+        <div class="form-control mt-6">
+          <button class="btn btn-primary shadow-lg">Masuk</button>
+        </div>
+
+
+        <p class="text-center text-sm">
+          Belum punya akun?
+          <a href="Register.html" class="text-primary font-semibold hover:underline">Daftar sekarang</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,26 @@
+/* External CSS Example:SANGAT DIREKOMENDASIKAN */
+h5 {
+    color: purple;
+}
+
+#blabla {
+    font-size: 20px;
+    color: rgb(110, 0, 0);
+    font-weight: bold;
+}
+
+body {
+    font-family: Arial, Verdana, sans-serif;
+}
+
+p {
+    font-family: 'Times New Roman', Times, serif;
+}
+
+h6 {
+    color: green;
+}
+
+h3 {
+    color: rgb(255, 166, 0);
+}

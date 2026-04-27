@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Page</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body>
+    <div class="flex items-center justify-center min-h-screen bg-base-200 p-4">
+        <div class="card bg-base-100 shadow-xl max-w-2xl w-full">
+            <div class="card-body">
+                <h2 class="text-center text-3xl font-bold text-primary mb-6">Buat Akun Baru</h2>
+
+                <form class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="form-control md:col-span-2 text-center">
+                        <p class="text-gray-500 mb-2">Silakan isi data diri Anda di bawah ini</p>
+                    </div>
+
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-semibold">Nama Depan</span></label>
+                        <input type="text" placeholder="Some" class="input input-bordered" />
+                    </div>
+
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-semibold">Nama Belakang</span></label>
+                        <input type="text" placeholder="One" class="input input-bordered" />
+                    </div>
+
+                    <div class="form-control md:col-span-2">
+                        <label class="label"><span class="label-text font-semibold">Alamat Email</span></label>
+                        <input type="email" placeholder="Someone@email.com" class="input input-bordered" />
+                    </div>
+
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-semibold">Password</span></label>
+                        <input type="password" placeholder="••••••••" class="input input-bordered" />
+                    </div>
+
+                    <div class="form-control">
+                        <label class="label"><span class="label-text font-semibold">Konfirmasi Password</span></label>
+                        <input type="password" placeholder="••••••••" class="input input-bordered" />
+                    </div>
+
+                    <div class="form-control md:col-span-2 mt-4">
+                        <button class="btn btn-primary text-white">Daftar Sekarang</button>
+                    </div>
+                </form>
+
+                <p class="text-center mt-6 text-sm">
+                    Sudah punya akun?
+                    <a href="Login.html" class="text-primary font-bold hover:underline">Masuk di sini</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

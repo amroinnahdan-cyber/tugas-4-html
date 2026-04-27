@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Twitter Action Bar</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0f0f0f;
+      --border: #2f3336;
+      --text-muted: #71767b;
+      --like-color: #f91880;
+      --like-bg: rgba(249, 24, 128, 0.1);
+      --comment-color: #1d9bf0;
+      --comment-bg: rgba(29, 155, 240, 0.1);
+      --repost-color: #00ba7c;
+      --repost-bg: rgba(0, 186, 124, 0.1);
+      --share-color: #1d9bf0;
+      --share-bg: rgba(29, 155, 240, 0.1);
+      --bookmark-color: #1d9bf0;
+      --bookmark-bg: rgba(29, 155, 240, 0.1);
+      --font: 'DM Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: var(--font);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px 16px;
+      width: 520px;
+      max-width: 95vw;
+    }
+
+    .tweet-content {
+      color: #e7e9ea;
+      font-size: 15px;
+      line-height: 1.55;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ACTION BAR */
+    .action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .action-group {
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+
+    .action-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 9999px;
+      transition: color 0.18s ease, background 0.18s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      position: relative;
+    }
+
+    .action-btn svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+      transition: transform 0.18s ease;
+    }
+
+    .action-btn span {
+      font-size: 13px;
+      line-height: 1;
+      min-width: 20px;
+    }
+
+    /* LIKE */
+    .btn-like:hover { color: var(--like-color); background: var(--like-bg); }
+    .btn-like.active { color: var(--like-color); }
+    .btn-like.active svg { fill: var(--like-color); }
+    .btn-like.pop svg { animation: pop 0.35s cubic-bezier(.36,.07,.19,.97) both; }
+
+    /* COMMENT */
+    .btn-comment:hover { color: var(--comment-color); background: var(--comment-bg); }
+
+    /* REPOST */
+    .btn-repost:hover { color: var(--repost-color); background: var(--repost-bg); }
+    .btn-repost.active { color: var(--repost-color); }
+    .btn-repost.active svg { stroke: var(--repost-color); }
+    .btn-repost.spin svg { animation: spin 0.4s ease both; }
+
+    /* SHARE */
+    .btn-share:hover { color: var(--share-color); background: var(--share-bg); }
+
+    /* BOOKMARK */
+    .btn-bookmark:hover { color: var(--bookmark-color); background: var(--bookmark-bg); }
+    .btn-bookmark.active { color: var(--bookmark-color); }
+    .btn-bookmark.active svg { fill: var(--bookmark-color); }
+
+    @keyframes pop {
+      0%   { transform: scale(1); }
+      40%  { transform: scale(1.45); }
+      70%  { transform: scale(0.9); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes spin {
+      0%   { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* count ripple */
+    .count-up {
+      animation: countUp 0.22s ease both;
+    }
+
+    @keyframes countUp {
+      0%   { transform: translateY(6px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Tooltip */
+    .action-btn::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(91,112,131,0.95);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 4px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    .action-btn:hover::after { opacity: 1; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <p class="tweet-content">
+    Masa depan bukan ditentukan oleh siapa yang paling cerdas,
+    tapi oleh siapa yang paling adaptif. 🔥
+  </p>
+
+  <div class="action-bar">
+    <!-- Like -->
+    <button class="action-btn btn-like" id="btnLike" data-tip="Suka">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+      </svg>
+      <span id="likeCount">16.8K</span>
+    </button>
+
+    <!-- Comment -->
+    <button class="action-btn btn-comment" data-tip="Balas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+      <span>124</span>
+    </button>
+
+    <!-- Repost -->
+    <button class="action-btn btn-repost" id="btnRepost" data-tip="Repost">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="17 1 21 5 17 9"/>
+        <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+        <polyline points="7 23 3 19 7 15"/>
+        <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+      </svg>
+      <span id="repostCount">726</span>
+    </button>
+
+    <!-- Share -->
+    <button class="action-btn btn-share" data-tip="Bagikan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="22" y1="2" x2="11" y2="13"/>
+        <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+      </svg>
+    </button>
+
+    <!-- Bookmark -->
+    <button class="action-btn btn-bookmark" id="btnBookmark" data-tip="Simpan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  // --- LIKE ---
+  const btnLike = document.getElementById('btnLike');
+  const likeCount = document.getElementById('likeCount');
+  let liked = false;
+  let likeNum = 16800;
+
+  btnLike.addEventListener('click', () => {
+    liked = !liked;
+    likeNum += liked ? 1 : -1;
+    btnLike.classList.toggle('active', liked);
+    btnLike.classList.remove('pop');
+    void btnLike.offsetWidth;
+    if (liked) btnLike.classList.add('pop');
+
+    const val = likeNum >= 1000 ? (likeNum / 1000).toFixed(1) + 'K' : likeNum;
+    likeCount.textContent = val;
+    likeCount.classList.remove('count-up');
+    void likeCount.offsetWidth;
+    likeCount.classList.add('count-up');
+  });
+
+  // --- REPOST ---
+  const btnRepost = document.getElementById('btnRepost');
+  const repostCount = document.getElementById('repostCount');
+  let reposted = false;
+  let repostNum = 726;
+
+  btnRepost.addEventListener('click', () => {
+    reposted = !reposted;
+    repostNum += reposted ? 1 : -1;
+    btnRepost.classList.toggle('active', reposted);
+    btnRepost.classList.remove('spin');
+    void btnRepost.offsetWidth;
+    btnRepost.classList.add('spin');
+
+    repostCount.textContent = repostNum;
+    repostCount.classList.remove('count-up');
+    void repostCount.offsetWidth;
+    repostCount.classList.add('count-up');
+  });
+
+  // --- BOOKMARK ---
+  const btnBookmark = document.getElementById('btnBookmark');
+  let bookmarked = false;
+  btnBookmark.addEventListener('click', () => {
+    bookmarked = !bookmarked;
+    btnBookmark.classList.toggle('active', bookmarked);
+    btnBookmark.classList.remove('pop');
+    void btnBookmark.offsetWidth;
+    if (bookmarked) btnBookmark.classList.add('pop');
+  });
+</script>
+</body>
+</html>

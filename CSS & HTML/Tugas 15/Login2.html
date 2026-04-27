@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="flex items-center justify-center h-screen bg-base-200">
+    <div class="bg-white p-8 rounded-2xl shadow-2xl w-96 flex flex-col border border-gray-100">
+        <h1 class="text-3xl font-extrabold text-gray-800 mb-2 text-center">Selamat Datang</h1>
+        <p class="text-center text-gray-500 mb-6 text-sm">Silakan masukkan detail akun Anda</p>
+        
+        <div class="form-control w-full">
+          <label class="label">
+            <span class="label-text font-bold text-primary">Alamat Email</span>
+          </label>
+          <input type="email" placeholder="Someone@gmail.com" 
+                 class="input input-bordered border-primary/30 focus:input-primary focus:ring-2 focus:ring-primary/20 w-full transition-all duration-300" 
+                 required />
+        </div>
+
+        <div class="form-control mt-4">
+          <label class="label">
+            <span class="label-text font-bold text-primary">Kata Sandi</span>
+          </label>
+          <input type="password" placeholder="••••••••" 
+                 class="input input-bordered border-primary/30 focus:input-primary focus:ring-2 focus:ring-primary/20 w-full transition-all duration-300" 
+                 required />
+          <label class="label justify-end">
+            <a href="#" class="label-text-alt link link-hover text-primary font-medium">Lupa password?</a>
+          </label>
+        </div>
+
+        <div class="form-control mt-6 mb-4">
+          <button class="btn btn-primary shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-transform">
+            Masuk Sekarang
+          </button>
+        </div>
+
+        <p class="text-center text-sm text-gray-600">
+          Belum punya akun? 
+          <a href="Register2.html" class="text-primary font-bold hover:underline">Daftar gratis</a>
+        </p>
+    </div>
+</body>
+
+</html>
